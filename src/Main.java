@@ -25,6 +25,13 @@ public class Main {
         }
     }
 
+    private static boolean hasUnsupportedCombination(TaskSet taskSet, String algorithm) {
+        return (algorithm.equals("dm") || algorithm.equals("rm"))
+                && !taskSet.isSynchronous()
+                && taskSet.getDeadlineType() == Deadline.Arbitrary;
+    }
+
+    //The scheduler is selected. With one CPU a TaskSet is evaluated, for more we use partition and each set is evaluated by the same logic.
     private static int getResponse(List<Task> tasks, Options options) throws Exception {
         String algorithm = options.algorithm;
         Scheduler scheduler = switch (algorithm) {
@@ -48,8 +55,13 @@ public class Main {
         }
     }
 
-    // Check the analytical cases before try to simulate
+    // Applies validation and analytics tests to every partition before starting with simulation (if corresponds)
     private static int evaluatePartitions(List<TaskSet> partitions, Scheduler scheduler, String algorithm) throws Exception {
+        if (partitions.stream().anyMatch(taskSet -> hasUnsupportedCombination(taskSet, algorithm))) {
+            System.err.println("Unsupported combination: RM or DM with asynchronous task sets and arbitrary deadlines.");
+            return 2;
+        }
+
         //A single core cannot have utilization above 1
         if (partitions.stream().anyMatch(taskSet -> taskSet.calculateUtilization() > 1)) {
             return 3;
@@ -90,6 +102,7 @@ public class Main {
         return 0;
     }
 
+    // Selects the simulator horizon for a pending set
     private static int simulateSingleCore(TaskSet taskSet, Scheduler scheduler, String algorithm) throws Exception {
         long endtime;
         Simulator simulator = new Simulator(scheduler, taskSet);

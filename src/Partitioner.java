@@ -50,7 +50,7 @@ public class Partitioner {
     private int searchAvailableCpu(int startCore, double utilization, double[] cpuTotalUtilization) {
         int selectedCore = -1;
 
-        for (int i = 0; i < cpuTotalUtilization.length; i++) {
+        for (int i = startCore; i < cpuTotalUtilization.length; i++) {
             double load = cpuTotalUtilization[i];
             if (load + utilization > 1) {
                 continue;
