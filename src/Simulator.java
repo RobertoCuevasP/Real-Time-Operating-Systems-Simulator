@@ -10,7 +10,10 @@ public class Simulator {
         this.taskSet = taskSet;
     }
 
-    //Each iteration executes top one job per time t.
+    /**
+     * Simulates one core over [0, endtime), running at most one job per time unit.
+     * A job with zero execution time is complete at release.
+     */
     public int simulate(long endtime) throws Exception {
         if (endtime < 0) {
             return 2; // Code to be changed in future
@@ -49,6 +52,7 @@ public class Simulator {
             }
         }
 
+        // Check jobs due at endtime after the final execution slot has finished.
         for (int i = 0; !isDeadlineMissed && i < activeJobs.size(); i++) {
             isDeadlineMissed = activeJobs.get(i).deadline_missed(t);
         }

@@ -1,9 +1,11 @@
 import java.util.List;
 
 public class EarliestDeadlineFirst implements Scheduler {
-    // Fixed Job Priority
-    // Selects job with the lowest absolute deadline
-
+    /**
+     * Fixed Job Priority
+     * Selects the active job with the earliest absolute deadline.
+     * Tiebreaker: keeps the first job in the active list.
+     */
     @Override
     public Job selectJob(List<Job> activeJobs) {
         if (activeJobs.isEmpty()) {

@@ -5,8 +5,11 @@ import java.util.List;
 public class DeadlineMonotonic implements FixedTaskPriorityScheduler {
     private static final Comparator<Task> PRIORITY_ORDER = Comparator.comparingInt(Task::getRelativeDeadline).thenComparingInt(Task::getInputOrder);
 
-    // Fixed Task Priority
-    // Selects the job with the lowest relative deadline Di
+    /**
+     * Fixed Task Priority
+     * Selects the job with the lowest relative deadline Di.
+     * Tiebreakers: input order and release time
+     */
     @Override
     public Job selectJob(List<Job> activeJobs) {
         if (activeJobs.isEmpty()) {

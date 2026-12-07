@@ -9,6 +9,11 @@ public class ResponseTimeAnalysis {
         this.taskSet = taskSet;
     }
 
+    /**
+     * Checks synchronous fixed-priority tasks with deadlines no greater than
+     * their periods. Each iteration adds interference from higher-priority
+     * tasks and stops if the response-time estimate exceeds the deadline.
+     */
     public boolean meetAllDeadlines() {
         List<Task> sortedTasks = scheduler.orderTask(taskSet.getTaskList());
         boolean deadlinesNotMissed = true;

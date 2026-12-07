@@ -16,6 +16,10 @@ public class Partitioner {
         this.tasks = sortTasksByUtilization(tasks);
     }
 
+    /**
+     * Assigns tasks in utilization order, subject to a capacity of 1 per core.
+     * For Next Fit case it starts each search at the last core used.
+     */
     public List<TaskSet> partition() throws PartitioningException{
         List<List<Task>> partitionedTasks = new ArrayList<>(cores);
         for(int i = 0; i < cores; i++) {

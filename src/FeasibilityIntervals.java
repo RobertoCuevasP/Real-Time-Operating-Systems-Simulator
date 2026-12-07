@@ -1,8 +1,8 @@
 import java.util.List;
 
 public class FeasibilityIntervals {
-    private TaskSet taskSet;
-    private FixedTaskPriorityScheduler scheduler;
+    private final TaskSet taskSet;
+    private final FixedTaskPriorityScheduler scheduler;
 
     public FeasibilityIntervals(TaskSet taskSet, FixedTaskPriorityScheduler scheduler) {
         this.scheduler = scheduler;
@@ -10,6 +10,11 @@ public class FeasibilityIntervals {
 
     }
 
+    /**
+     * Builds Sn in priority order, starting at the highest-priority task's offset.
+     * For each next task, take its first release at or after the previous instant.
+     * The simulation horizon is Sn plus one hyper period.
+     */
     public long calculateAsynchronousFtpHorizon() {
         List<Task> sortedTasks = scheduler.orderTask(taskSet.getTaskList());
         if (sortedTasks.isEmpty()) {

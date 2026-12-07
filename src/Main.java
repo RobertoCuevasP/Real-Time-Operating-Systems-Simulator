@@ -31,7 +31,10 @@ public class Main {
                 && taskSet.getDeadlineType() == Deadline.Arbitrary;
     }
 
-    //The scheduler is selected. With one CPU a TaskSet is evaluated, for more we use partition and each set is evaluated by the same logic.
+    /**
+     * Selects the scheduling policy and evaluates one task set per core.
+     * For multiple cores, tasks are assigned to cores before evaluation.
+     */
     private static int getResponse(List<Task> tasks, Options options) throws Exception {
         String algorithm = options.algorithm;
         Scheduler scheduler = switch (algorithm) {
@@ -55,7 +58,10 @@ public class Main {
         }
     }
 
-    // Applies validation and analytics tests to every partition before starting with simulation (if corresponds)
+    /**
+     * Checks whether each partition is supported and applies the analytical
+     * tests before simulating partitions that still need to be evaluated.
+     */
     private static int evaluatePartitions(List<TaskSet> partitions, Scheduler scheduler, String algorithm) throws Exception {
         if (partitions.stream().anyMatch(taskSet -> hasUnsupportedCombination(taskSet, algorithm))) {
             System.err.println("Unsupported combination: RM or DM with asynchronous task sets and arbitrary deadlines.");
@@ -74,7 +80,7 @@ public class Main {
                 continue;
             }
 
-            // A taskset with implicit deadline and in EDF is accepted
+            // For EDF with implicit deadlines, the utilization check above is sufficient.
             if (algorithm.equals("edf") && taskSet.getDeadlineType() == Deadline.Implicit) {
                 continue;
             }
@@ -102,7 +108,11 @@ public class Main {
         return 0;
     }
 
-    // Selects the simulator horizon for a pending set
+    /**
+     * Chooses the simulation horizon for the scheduling policy and task set.
+     * Synchronous sets use the end of the first busy period. Asynchronous EDF
+     * uses Omax + 2P, and asynchronous RM/DM uses Sn + P when all Di <= Ti.
+     */
     private static int simulateSingleCore(TaskSet taskSet, Scheduler scheduler, String algorithm) throws Exception {
         long endtime;
         Simulator simulator = new Simulator(scheduler, taskSet);

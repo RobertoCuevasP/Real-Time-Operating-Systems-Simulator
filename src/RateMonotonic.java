@@ -5,9 +5,11 @@ import java.util.List;
 public class RateMonotonic implements FixedTaskPriorityScheduler {
     private static final Comparator<Task> PRIORITY_ORDER = Comparator.comparingInt(Task::getPeriod).thenComparingInt(Task::getInputOrder);
 
-    // Fixed Task Priority
-    // Select the job with the least period (given by task)
-
+    /**
+     * Fixed Task Priority
+     * Selects the job with the lowest period (given by task).
+     * Tiebreakers: input order and release time
+     */
     @Override
     public Job selectJob(List<Job> activeJobs) {
         if (activeJobs.isEmpty()) {
