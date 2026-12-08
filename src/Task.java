@@ -1,9 +1,9 @@
 public class Task {
-    private int offset; // Oi
-    private int wcet; //Ci
-    private int relativeDeadline; // Di
-    private int period; // Ti
-    private int inputOrder; //Extra, se usa saber quién llegó antes en el archivo y decidir el desempate
+    private final int offset; // Oi
+    private final int wcet; //Ci
+    private final int relativeDeadline; // Di
+    private final int period; // Ti
+    private final int inputOrder; //Extra, it is used to see who arrived before in the input file and to decide tie
 
     public Task(int offset, int wcet, int relativeDeadline, int period, int inputOrder) {
         this.offset = offset;

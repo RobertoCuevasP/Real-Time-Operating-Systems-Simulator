@@ -4,10 +4,10 @@ import java.util.List;
 
 public class Partitioner {
 
-    private final List<Task> tasks;
-    private final int cores;
-    private final String sortOrder;
-    private final String heuristic;
+    private List<Task> tasks;
+    private int cores;
+    private String sortOrder;
+    private String heuristic;
 
     public Partitioner(List<Task> tasks, int cores, String sortOrder, String heuristic) {
         this.cores = cores;

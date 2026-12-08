@@ -2,8 +2,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Simulator {
-    private final Scheduler scheduler;
-    private final TaskSet taskSet;
+    private Scheduler scheduler;
+    private TaskSet taskSet;
 
     public Simulator(Scheduler scheduler, TaskSet taskSet) {
         this.scheduler = scheduler;

@@ -1,8 +1,8 @@
 import java.util.List;
 
 public class FeasibilityIntervals {
-    private final TaskSet taskSet;
-    private final FixedTaskPriorityScheduler scheduler;
+    private TaskSet taskSet;
+    private FixedTaskPriorityScheduler scheduler;
 
     public FeasibilityIntervals(TaskSet taskSet, FixedTaskPriorityScheduler scheduler) {
         this.scheduler = scheduler;

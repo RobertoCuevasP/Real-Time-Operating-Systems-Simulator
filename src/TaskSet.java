@@ -1,9 +1,9 @@
 import java.util.List;
 
 public class TaskSet {
-    private final List<Task> taskList;
-    private final Deadline deadlineType;
-    private final boolean isSynchronous;
+    private List<Task> taskList;
+    private Deadline deadlineType;
+    private boolean isSynchronous;
     public TaskSet(List<Task> taskList) {
         this.taskList = List.copyOf(taskList);
         this.deadlineType = classifyDeadlines();
